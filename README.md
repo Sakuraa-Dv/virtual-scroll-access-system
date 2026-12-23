@@ -39,7 +39,7 @@ I tested these situations separately. A first launch could initialise new storag
 
 I counted distinct methods marked with `@Test` in the additions to these four pull requests. Some changes included teammates' commits, so the count describes the merged changes as a whole.
 
-The team used **JUnit 5** for testing, **Gradle** for builds and **Jenkins** for continuous integration. The project configured **JaCoCo** with a **76% line coverage threshold**. The final measured coverage is unverified.
+The team used **JUnit 5** for testing, **Gradle** for builds and **Jenkins** for continuous integration. The project configured **JaCoCo** with a **76% line coverage threshold**. 
 
 ---
 
