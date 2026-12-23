@@ -1,153 +1,46 @@
-<div align="center">
+# Virtual Scroll Access System
 
-# 📜 Virtual Scroll Access System
+**[Eason Wang](https://github.com/Sakuraa-Dv) · Software developer · University of Sydney · 2026**
 
-### Java-based File Management & Data Persistence
+![Java 21](https://img.shields.io/badge/Java-21-1E4976)
+![JUnit 5](https://img.shields.io/badge/JUnit-5-25734A)
+![Gradle](https://img.shields.io/badge/Build-Gradle-02303A)
+![JSON](https://img.shields.io/badge/Storage-JSON-525866)
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge)
-![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
-![JUnit](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+Our SOFT2412 team built a Java command-line application for managing digital files called *scrolls*. I implemented the features that let users **list, preview and download files**, along with JSON storage for user accounts.
 
-**University of Sydney · Academic Team Project · 2026**
+## My contributions
 
-[Overview](#project-overview) •
-[Contributions](#my-contributions) •
-[Technology](#technology-stack) •
-[Engineering](#engineering-practices)
+I authored **7 merged pull requests** in the team's private repository. Four of those changes included **43 distinct JUnit test methods** across unit and integration tests.
 
-</div>
+| Area | What I contributed |
+| --- | --- |
+| Data integrity | Implemented storage and retrieval of user records, rejected duplicate IDs and usernames, and tested whether deletions persisted after reloading. |
+| File management | Built three commands so users could browse available files, inspect a preview and download a selected file. |
+| Login privacy | Updated the login prompt to hide passwords as users typed. |
+| Packaging | Configured Gradle to build an executable JAR and documented how to run the application without an IDE. |
+| Collaboration | Documented the initial storage design and reviewed a teammate's changes to user administration. |
 
----
+## Engineering example · Protecting stored records
 
-## Project Overview
+A missing data file and a damaged one can look identical to a user opening the application. Treating both as an empty account list risks overwriting records that could still be recovered.
 
-The Virtual Scroll Access System (VSAS) is a Java-based
-command-line application designed to manage digital files,
-user information and persistent data.
+I tested these situations separately. A first launch could initialise new storage, while malformed JSON had to leave the existing file intact. I also checked that duplicate records were rejected and that deleted accounts stayed deleted after the data was loaded again.
 
-Developed collaboratively using Agile and Scrum practices,
-the project involved software design, data persistence,
-file processing, automated testing and application delivery.
+## Testing
 
-| Category | Details |
-|---|---|
-| Institution | University of Sydney |
-| Course | SOFT2412 – Agile Software Development Practices |
-| Project Type | Academic Team Project |
-| Role | Software Developer |
-| Development Methodology | Agile / Scrum |
-| Personal Contributions | 7 Merged Pull Requests |
+| Merged change | New JUnit test methods |
+| --- | ---: |
+| File listing | 4 |
+| User data persistence | 7 |
+| File preview | 15 |
+| File download and integration | 17 |
+| **Total** | **43** |
 
-## My Contributions
+I counted distinct methods marked with `@Test` in the additions to these four pull requests. Some changes included teammates' commits, so the count describes the merged changes as a whole.
 
-### 01 — Data Persistence & Storage
-
-- Contributed to storage architecture design and documentation.
-- Implemented JSON-based persistence for user records.
-- Developed validation mechanisms to maintain data integrity.
-- Implemented duplicate record detection and invalid data handling.
-- Wrote automated tests for persistence and data consistency.
-
-### 02 — File Management
-
-- Implemented file listing, preview and download functionality.
-- Developed automated tests for file management operations.
-- Contributed to the command-line application experience.
-
-### 03 — Application Quality & Delivery
-
-- Improved password input privacy during authentication.
-- Configured executable JAR packaging using Gradle.
-- Prepared technical documentation for application setup
-  and execution.
-
-### 04 — Collaborative Development
-
-- Contributed seven merged pull requests across multiple
-  development stages.
-- Participated in peer code reviews and provided technical feedback.
-- Collaborated through Git feature branches and pull requests.
-- Worked within an Agile Scrum environment.
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Java 21 |
-| Data Storage | JSON |
-| Build Automation | Gradle |
-| Unit Testing | JUnit 5 |
-| Code Coverage | JaCoCo |
-| Continuous Integration | Jenkins |
-| Version Control | Git, GitHub |
-| Development Methodology | Agile, Scrum |
-
-## Engineering Practices
-
-### Data Integrity
-
-Focused on maintaining consistent and reliable persistent
-data through input validation, duplicate detection and
-automated testing.
-
-### Software Testing
-
-Developed unit tests covering standard operations,
-invalid inputs and exceptional scenarios, including
-corrupted data handling.
-
-### Build & Distribution
-
-Contributed to application delivery by configuring executable
-JAR packaging and documenting the setup process.
-
-### Code Collaboration
-
-Used feature branches, pull requests and peer reviews
-to coordinate development and maintain code quality
-within a team environment.
-
-## Key Learning Outcomes
-
-- Designing maintainable data persistence components.
-- Managing structured data using JSON.
-- Improving software reliability through automated testing.
-- Applying object-oriented programming principles.
-- Collaborating throughout the software development lifecycle.
-- Packaging and documenting Java applications for distribution.
+The team used **JUnit 5** for testing, **Gradle** for builds and **Jenkins** for continuous integration. The project configured **JaCoCo** with a **76% line coverage threshold**. The final measured coverage is unverified.
 
 ---
 
-## Academic Integrity & Repository Access
-
-This repository serves as a professional portfolio showcasing
-my individual contributions to an academic team project.
-
-The original source code, assessment materials, internal
-documentation and team-specific information remain in a
-private university repository.
-
----
-
-<div align="center">
-
-**Eason Wang**
-
-Bachelor of Science — Software Development & Data Science
-
-University of Sydney
-
-[GitHub Profile](https://github.com/Sakuraa-Dv)
-
-## Project Metrics
-
-| Metric | Result | Scope |
-|---|---:|---|
-| Git Commits | 103 | Team |
-| Closed Pull Requests | 36 | Team |
-| Merged Pull Requests | 7 | Individual |
-| File Management Features Delivered | 3 | Individual |
-</div>
+*This portfolio summarises my work in SOFT2412 — Agile Software Development Practices. The team's source code, assessment materials and internal project history remain in the university's private repository.*
