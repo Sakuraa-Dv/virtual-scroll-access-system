@@ -3,11 +3,76 @@
 **[Eason Wang](https://github.com/Sakuraa-Dv) · Software developer · University of Sydney · 2026**
 
 ![Java 21](https://img.shields.io/badge/Java-21-1E4976)
-![JUnit 5](https://img.shields.io/badge/JUnit-5-25734A)
+![JUnit Jupiter 6.0.1](https://img.shields.io/badge/JUnit-6.0.1-25734A)
 ![Gradle](https://img.shields.io/badge/Build-Gradle-02303A)
 ![JSON](https://img.shields.io/badge/Storage-JSON-525866)
 
 Our SOFT2412 team built a Java command-line application for managing digital files called *scrolls*. I implemented the features that let users **list, preview and download files**, along with JSON storage for user accounts.
+
+## Explore the code
+
+| Feature | Implementation | Tests |
+| --- | --- | --- |
+| User records | [JSON repository](app/src/main/java/au/edu/sydney/a2t0303/storage/JsonUserRepository.java) | [Persistence tests](app/src/test/java/au/edu/sydney/a2t0303/storage/JsonUserRepositoryTest.java) |
+| File preview | [Preview service](app/src/main/java/au/edu/sydney/a2t0303/service/ScrollPreviewService.java) | [Preview tests](app/src/test/java/au/edu/sydney/a2t0303/service/ScrollPreviewServiceTest.java) |
+| Downloads | [Download service](app/src/main/java/au/edu/sydney/a2t0303/service/ScrollDownloadService.java) | [Integration tests](app/src/test/java/au/edu/sydney/a2t0303/AppDownloadIntegrationTest.java) |
+
+## Run locally
+
+Use a JDK 21 installation. The first build needs internet access to fetch Gradle, plugins and dependencies. Run these commands from the repository root on macOS or Linux.
+
+```sh
+./gradlew :app:shadowJar
+java -jar app/build/libs/vsas-all.jar
+```
+
+Use a local terminal for interactive password entry. Try browsing as a guest first. This teaching application creates a demo administrator with a fixed password and stores local state under `data/` by default. Use synthetic files and a fresh data directory. Do not deploy it as a shared service or use real credentials.
+
+To run the tests, generate a coverage report and check the configured threshold, run the following command.
+
+```sh
+./gradlew :app:test :app:jacocoTestReport :app:check
+```
+
+Open `app/build/reports/jacoco/test/html/index.html` after report generation.
+
+
+## Project Quality Metrics
+
+![Tests](https://img.shields.io/badge/Tests-485%20Passed-brightgreen)
+![Success](https://img.shields.io/badge/Success%20Rate-100%25-brightgreen)
+![Coverage](https://img.shields.io/badge/Line%20Coverage-91.67%25-blue)
+![Branch](https://img.shields.io/badge/Branch%20Coverage-82%25-blue)
+
+The project was validated locally using Gradle, JUnit Jupiter
+and JaCoCo. The following results represent the full team
+application.
+
+| Metric | Result |
+|---|---:|
+| Automated Tests | 485 |
+| Passed | 485 |
+| Failed | 0 |
+| Skipped | 0 |
+| Test Success Rate | 100% |
+| Line Coverage | 91.67% |
+| Branch Coverage | 82% |
+| Instruction Coverage | 92% |
+| Method Coverage | 95.97% |
+| Class Coverage | 100% |
+
+The measured line coverage exceeded the configured
+76% threshold by 15.67 percentage points.
+
+### Coverage by Module
+
+| Module | Instruction | Branch |
+|---|---:|---:|
+| CLI | 89% | 80% |
+| Storage | 91% | 82% |
+| Service | 96% | 84% |
+| Application | 96% | 75% |
+| Model | 100% | 73% |
 
 ## My contributions
 
@@ -39,8 +104,10 @@ I tested these situations separately. A first launch could initialise new storag
 
 I counted distinct methods marked with `@Test` in the additions to these four pull requests. Some changes included teammates' commits, so the count describes the merged changes as a whole.
 
-The team used **JUnit 5** for testing, **Gradle** for builds and **Jenkins** for continuous integration. The project configured **JaCoCo** with a **76% line coverage threshold**. 
+The team used **JUnit Jupiter 6.0.1** for testing, **Gradle** for builds and **Jenkins** for continuous integration. The project configured **JaCoCo** with a **76% line coverage threshold**.
 
----
+## Team credit
 
-*This portfolio summarises my work in SOFT2412 — Agile Software Development Practices. The team's source code, assessment materials and internal project history remain in the university's private repository.*
+The SOFT2412 team at the University of Sydney built this project together in 2026. I published this snapshot with permission from my teammates and the university. The pull requests described above belong to the original private repository. The import commit in this repository represents the whole team's work.
+
+This edition uses a different local demo password. Course handouts, internal reports, team records and the original Git history are excluded.
