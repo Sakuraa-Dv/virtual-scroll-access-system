@@ -2,6 +2,7 @@
 
 **[Eason Wang](https://github.com/Sakuraa-Dv) · Software developer · University of Sydney · 2026**
 
+[![Java verification](https://github.com/Sakuraa-Dv/virtual-scroll-access-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sakuraa-Dv/virtual-scroll-access-system/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-1E4976)
 ![JUnit Jupiter 6.0.1](https://img.shields.io/badge/JUnit-6.0.1-25734A)
 ![Gradle](https://img.shields.io/badge/Build-Gradle-02303A)
@@ -36,17 +37,13 @@ To run the tests, generate a coverage report and check the configured threshold,
 
 Open `app/build/reports/jacoco/test/html/index.html` after report generation.
 
+## Build and test checks
 
-## Project Quality Metrics
+On each push to `main` and each pull request, [GitHub Actions](.github/workflows/ci.yml) runs JUnit on Java 21, enforces the **76% line coverage threshold** and checks that Gradle produces a non-empty executable JAR. Open a workflow run and download **verification-reports** to inspect the test and JaCoCo reports for that commit. Reports are retained for seven days.
 
-![Tests](https://img.shields.io/badge/Tests-485%20Passed-brightgreen)
-![Success](https://img.shields.io/badge/Success%20Rate-100%25-brightgreen)
-![Coverage](https://img.shields.io/badge/Line%20Coverage-91.67%25-blue)
-![Branch](https://img.shields.io/badge/Branch%20Coverage-82%25-blue)
+### Local baseline at publication
 
-The project was validated locally using Gradle, JUnit Jupiter
-and JaCoCo. The following results represent the full team
-application.
+All **485 tests passed** on the team's application. JaCoCo recorded **1,991 of 2,172 lines** covered. The figures below describe that local run. The badge above tracks the latest main branch build.
 
 | Metric | Result |
 |---|---:|
